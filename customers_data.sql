@@ -1,3 +1,6 @@
+-- INSERT DATA INTO A TABLE
+--1. Create a test table called 'customers' with CREATE TABLE
+-- customer_id, first_name, last_name, email, age
 CREATE TABLE customers (
 	customer_id SERIAL PRIMARY KEY,
 	first_name VARCHAR(50),
@@ -6,9 +9,21 @@ CREATE TABLE customers (
 	age INT
 );
 
+
+-- Insert data into a table
 INSERT INTO customers (first_name, last_name, email, age)
 VALUES ('Julius', 'Mwangi', 'j@m.com', 30);
 
+
+-- INSERT MULTIPLE RECORDS INTO A TABLE
+-- We separate data with ',' to add multiple insert record into a table
+/*
+INSERT INTO tablename (column1, column2)
+VALUES
+	('value1', 'value2'),
+	('value3', 'value4'),
+	('value5', 'value6');
+*/
 INSERT INTO customers (first_name, last_name)
 VALUES
 	('Julius', 'Mwangi'),
@@ -16,8 +31,13 @@ VALUES
 	('Peter', 'Njuguna'),
 	('Olivia', 'Wanja');
 
+
+-- Insert a data with quotes
+-- e.g How to add say first_name as "Bill'O Sullivan" in our customers table
 INSERT INTO customers (first_name)
 VALUES
 	('Bill''O Sullivan');
 
+
+-- View the table data with SELECT
 SELECT * FROM customers;
