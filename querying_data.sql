@@ -42,3 +42,40 @@ SELECT first_name, last_name FROM actors;
 SELECT movie_name, movie_lang FROM movies;
 
 --4.    Using explicit columns is a good practice and produce less load on server end.
+
+
+
+--  Adding ALIAS to a column name
+--  Often the technical language of the database will differ from the common language of a business.
+
+--1.    Lets get all records from actors table, and review it from non-technical reader point of view
+SELECT * FROM actors;
+
+--2.    Make an alias for first_name as firstName of actors table
+/*
+Syntax:
+SELECT column AS alias_name FROM table_name;
+*/
+SELECT first_name AS firstName FROM actors; -- Case insensitive
+SELECT first_name AS "firstName" FROM actors;
+
+--3.    Column aliases that contain spaces, we will use quotes.
+--      Make an alias for firs_name as 'First name' of actors table.
+
+--      * We are making a column with much better readability with a text vs column name
+--      * We are using quotes to when we have more than one word
+--      * If mixed-case letters or special symbols, or spaces are required, quotes must be used.
+SELECT first_name AS "First Name" FROM actors;
+
+--4.    Make alias for movie_name as 'Movie Name' and movie_lang as 'Language' of movies table
+SELECT movie_name AS "Movie Name", movie_lang AS "Language" FROM movies;
+
+--5.    The AS keyword is optional.
+SELECT movie_name "Movie Name", movie_lang "Language" FROM movies;
+
+--6.    Can single quotes be used when making an alias?
+--      e.g. Make an alias for first_name as 'First Name' of actors table.
+SELECT first_name 'First Name' FROM actors; /* Syntax error */
+
+--  Column aliases can be used for derived columns.
+--  Using aliases is always helpful if you want to make your query to be more presentable and readable!
