@@ -79,3 +79,26 @@ SELECT first_name 'First Name' FROM actors; /* Syntax error */
 
 --  Column aliases can be used for derived columns.
 --  Using aliases is always helpful if you want to make your query to be more presentable and readable!
+
+
+
+--  Assigning column alias to an expression
+--1.    Lets get first_name, last_name from actors table
+SELECT first_name, last_name FROM actors;
+
+--2.    Can we combine first_name, last_name columns together to make "Full Name"?
+--      Yes. Using Expressions.
+--      We will use || as the concatenating operator
+SELECT first_name || ' ' || last_name FROM actors;
+
+--3.    Now lets make an alias from previous expression
+SELECT first_name || ' ' || last_name AS "Full Name" FROM actors;
+
+--4.    Can I just use expressions to get output without using a table column?
+--      Yes. You can.
+SELECT 20 / 2;
+SELECT 10 * 3;
+SELECT 2 + 2;
+SELECT 'Julius' || ' ' || 'Mwangi';
+
+
