@@ -69,5 +69,12 @@ SET email = 'a@4b.com', age = 35
 WHERE customer_id = 1;
 
 
+-- Use RETURNING to get updated rows
+UPDATE customers
+SET email = 'p@n.com', age = 9
+WHERE customer_id = 4
+RETURNING *;
+
+
 -- View the table data with SELECT
 SELECT * FROM customers;
