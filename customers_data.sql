@@ -83,5 +83,23 @@ SET is_enable = 'Y'
 RETURNING *;
 
 
+-- Delete records from a table
+
+-- To delete records based on a condition
+/*
+DELETE FROM tablename
+WHERE columnname = 'value'
+*/
+DELETE FROM customers
+WHERE customer_id = 9
+RETURNING *;
+
+-- To delete all records
+/*
+DELETE FROM tablename
+*/
+DELETE FROM customers;
+
+
 -- View the table data with SELECT
 SELECT * FROM customers;
