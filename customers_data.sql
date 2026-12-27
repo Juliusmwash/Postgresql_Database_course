@@ -39,5 +39,20 @@ VALUES
 	('Bill''O Sullivan');
 
 
+-- Use 'RETURNING' to get info on returns rows
+
+-- After the insert, lets return all rows
+INSERT INTO customers (first_name)
+VALUES
+	('Nelson'),
+	('Kariuki') RETURNING *;
+
+-- After the insert, lets return a single column value
+INSERT INTO customers (first_name)
+VALUES
+	('John'),
+	('Ndirangu') RETURNING customer_id;
+
+
 -- View the table data with SELECT
 SELECT * FROM customers;
