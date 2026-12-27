@@ -1,3 +1,4 @@
+-- All tables are created in movies database
 -- Create the actor table
 -- function: CREATE TABLE
 
