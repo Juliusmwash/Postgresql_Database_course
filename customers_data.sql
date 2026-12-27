@@ -103,3 +103,48 @@ DELETE FROM customers;
 
 -- View the table data with SELECT
 SELECT * FROM customers;
+
+
+-- Using UPSERT
+/*
+1.	The idea is that when you insert a new row into the table, postgreSQL will update the row if it already exists, otherwise, it will insert the new row.
+	That is why we call the action upsert (the combination of update and insert).
+
+2.	Syntax
+	INSERT INTO table_name (column_list) VALUES (value_list) ON CONFLICT target action;
+
+3.	for 'action'
+
+	ON CONFLICT
+
+	DO NOTHING								means do nothing if the row already exists in the table.
+	DO UPDATE SET column_1 = value_1		update some fields in the table
+	WHERE condition
+
+4.	This is similar to INSERT INTO... IF NOT EXIST
+*/
+
+-- Create sample table
+CREATE TABLE t_tags (
+	id SERIAL PRIMARY KEY,
+	tag text UNIQUE,
+	update_date TIMESTAMP DEFAULT NOW()
+);
+
+-- Insert some sample data
+INSERT INTO t_tags (tag) VALUES ('Pen'), ('Pencil');
+
+-- Lets view the data
+SELECT * FROM t_tags;
+-- Timestamp for pen:		2026-12-27 23:11:53.442789
+
+-- Lets insert a record, on conflict do nothing
+INSERT INTO t_tags (tag) VALUES ('Pen') ON CONFLICT (tag) DO NOTHING;
+SELECT * FROM t_tags;
+-- Timestamp for pen:		2026-12-27 23:11:53.442789
+
+-- Lets insert a record, on conflict set new values
+INSERT INTO t_tags (tag) VALUES ('Pen') ON CONFLICT (tag) DO UPDATE SET tag = EXCLUDED.tag || '1', update_date = NOW();
+SELECT * FROM t_tags;
+-- Timestamp for pen:		2026-12-27 23:25:50.530173
+
