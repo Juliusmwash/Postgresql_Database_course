@@ -76,5 +76,12 @@ WHERE customer_id = 4
 RETURNING *;
 
 
+-- Update all records in a table
+/* Added the column 'is_enable' using the pgAdmin postgresql management tool */
+UPDATE customers
+SET is_enable = 'Y'
+RETURNING *;
+
+
 -- View the table data with SELECT
 SELECT * FROM customers;
