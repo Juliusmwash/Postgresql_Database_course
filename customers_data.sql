@@ -54,5 +54,20 @@ VALUES
 	('Ndirangu') RETURNING customer_id;
 
 
+-- Update data into a table
+/*
+UPDATE tablename SET columnname = 'new_value' WHERE columnname = 'value';
+*/
+-- Update a single column
+UPDATE customers
+SET email = 'a3@b.com'
+WHERE customer_id = 1;
+
+-- Update multiple columns
+UPDATE customers
+SET email = 'a@4b.com', age = 35
+WHERE customer_id = 1;
+
+
 -- View the table data with SELECT
 SELECT * FROM customers;
