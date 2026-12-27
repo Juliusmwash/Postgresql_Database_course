@@ -102,3 +102,36 @@ SELECT 2 + 2;
 SELECT 'Julius' || ' ' || 'Mwangi';
 
 
+--  Using ORDER BY to sort records
+--  When you query data from a table, the SELECT statement returns rows in an unspecified order.
+--  to sort the rows of the result set, we use the ORDER BY clause in the SELECT statement.
+/*
+SELECT column_list
+FROM table_name
+ORDER BY
+    sort_expression1 (ASC | DESC)
+    ...
+    sort_expressionN (ASC | DESC)
+*/
+--  sort_expression can be a single column or an expression
+--  ASC = Ascending Order, DESC = Descending Order
+
+--1.    Sort based on single column
+--  Sort all movies records by their release_date in ascending order
+SELECT * FROM movies ORDER BY release_date ASC;
+
+--  What if I do not put ASC? (ORDER BY default is ASC)
+SELECT * FROM movies ORDER BY release_date;
+
+--2.    Sort all movies records by their release_date in descending order
+SELECT * FROM movies ORDER BY release_date DESC;
+
+--3.    Sort based on multiple columns
+--      Sort all movies records by their release_date in descending order, and movie_name ascending order
+SELECT * FROM movies ORDER BY release_date DESC, movie_name ASC;
+
+
+--  PostgreSQL evaluates the clauses in the SELECT statement in the following order:
+--  FROM, SELECT, and ORDER BY
+
+
