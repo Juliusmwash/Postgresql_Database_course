@@ -165,3 +165,18 @@ SELECT first_name, LENGTH(first_name) len FROM actors;
 
 --3.    Lets sort rows by length of the actor name in descending order
 SELECT first_name, LENGTH(first_name) len FROM actors ORDER BY len DESC;
+
+
+
+--  How to use column name or column number in ORDER BY clause
+
+--1.    Let view all records of actors
+SELECT * FROM actors;
+
+--2.    Sort all records by first_name asc, date_of_birth descending
+SELECT * FROM actors ORDER BY first_name, date_of_birth DESC;
+
+--3.    How to use column number instead of column name for sorting
+SELECT first_name, last_name, date_of_birth
+    FROM actors ORDER BY 1, 3 DESC; 
+
