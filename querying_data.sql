@@ -132,6 +132,37 @@ SELECT * FROM movies ORDER BY release_date DESC, movie_name ASC;
 
 
 --  PostgreSQL evaluates the clauses in the SELECT statement in the following order:
---  FROM, SELECT, and ORDER BY
+--  FROM, SELECT, and ORDER BY 
+
+
+--  Using ORDER BY with alias column name
+
+--1.    Get first_name, last_name from actors table
+SELECT first_name, last_name FROM actors;
+
+--2.    Make an alias for last_name as surname
+SELECT first_name, last_name surname FROM actors; 
+
+--3.    Sort rows by last_name
+SELECT first_name, last_name surname FROM actors ORDER BY last_name;
+
+--4.    Sort rows by last_name DESC
+SELECT first_name, last_name surname FROM actors ORDER BY last_name DESC;
+
+--5.    Now use alias surname in ORDER BY clause
+SELECT first_name, last_name surname FROM actors ORDER BY surname DESC;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
