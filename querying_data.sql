@@ -180,3 +180,42 @@ SELECT * FROM actors ORDER BY first_name, date_of_birth DESC;
 SELECT first_name, last_name, date_of_birth
     FROM actors ORDER BY 1, 3 DESC; 
 
+
+
+--  Using ORDER BY with null values
+--  Null is a marker that indicates
+--  * Either its a missing data or
+--  * the data is unknown
+
+--  When you sort rows that contains NULL, you can specify the order of NULL with other non-null values by
+--  using the NULLS FIRST or NULLS LAST option of the ORDER BY clause
+/*
+SELECT column_list
+    FROM table_name
+    ORDER BY sort_expression [ASC | DESC] [NULLS FIRST | NULLS LAST];
+*/
+
+--1.    To demonstrate, lets create a table called demo_sorting
+CREATE TABLE demo_sorting ( num INT );
+
+--2.    Insert data into table demo_sorting
+INSERT  INTO demo_sorting (num) VALUES (1), (2), (3), (NULL);
+
+--3.    Get all records
+SELECT * FROM demo_sorting;
+
+--4.    Get all records from demo_sorting, and sort num on ascending values
+SELECT * FROM demo_sorting ORDER BY num ASC;
+
+--5.  ORDER BY clause with the ASC option uses the NULLS LAST by default.
+SELECT * FROM demo_sorting ORDER BY num ASC NULLS LAST; -- Similar to: SELECT * FROM demo_sorting ORDER BY num;
+
+--6.    To place NULL before other non-null values, we use the NULLS FIRST option
+SELECT * FROM demo_sorting ORDER BY num NULLS FIRST;
+
+--7.    Sort by descending
+SELECT * FROM demo_sorting ORDER BY num DESC; -- DESC defaults to NULLS FIRST
+SELECT * FROM demo_sorting ORDER BY num DESC NULLS LAST;
+
+--8.    Drop the table demo_sorting
+DROP TABLE demo_sorting;
