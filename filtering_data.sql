@@ -61,3 +61,29 @@ SELECT * FROM movies WHERE movie_lang = 'Japanese';
 --          Using the AND and OR Operators with two separate fields
 --          Get all English language movies and age certificate to 18.
 SELECT * FROM movies WHERE movie_lang = 'English' AND age_certificate = '18';
+
+--4.    Using logical OR operator
+--          The OR operator allows you to find the records that match ANY of the criteria you ask for.
+
+--          Get all English language OR Chinese movies
+SELECT * FROM movies WHERE movie_lang = 'English' OR movie_lang = 'Chinese' ORDER BY movie_lang;
+
+--5.    Get all English language AND director id equal to 10
+SELECT * FROM movies WHERE movie_lang = 'English' AND director_id = 8;
+
+--6.    Combining the AND and OR Conditions
+--          Get all English OR Chinese movies AND movies with age_certificate equal to 12
+
+--          Without parenthesis
+SELECT * FROM movies
+WHERE
+    movie_lang = 'English' OR movie_lang = 'Chinese'
+    AND age_certificate = '12'
+ORDER BY movie_lang;
+
+--          With parenthesis (The correct way!)
+SELECT * FROM movies
+WHERE
+	(movie_lang = 'English' OR movie_lang = 'Chinese')
+    AND age_certificate = '12'
+ORDER BY movie_lang;
