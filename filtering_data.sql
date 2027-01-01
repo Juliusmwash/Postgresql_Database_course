@@ -32,6 +32,7 @@
 --  These different types of operators can be combined to make more complex queries.
 
 
+--A.  Logical Operators
 
 --  Using WHERE
 --  WHERE clause allows us to add specific conditions to our queries.
@@ -161,3 +162,87 @@ WHERE                           --      Second to execute
     movie_lang = 'English'
 ORDER BY                        --              Fourth to execute
     movie_lang DESC;
+
+
+--B.    Comparison Operators
+
+--          Equal To                        =
+--          Greater Than                    >
+--          Less Than                       <
+--          Greater Than or Equal To        >=
+--          Less Than or Equal To           <=
+--          Not Equal To                    <>
+
+--  They are generally used largely with numeric data types, but we can use operators with other types too!
+--1.    Get all movies where movie length is greater than 100
+SELECT *
+FROM movies
+WHERE
+    movie_length > 100
+ORDER BY movie_length;
+
+--2.    Get all movies where movie length is greater than or equal to 100
+SELECT *
+FROM movies
+WHERE
+    movie_length >= 100
+ORDER BY movie_length;
+
+--3.    Get all movies where movie length is less than 100
+SELECT *
+FROM movies
+WHERE
+    movie_length < 100
+ORDER BY movie_length;
+
+--4.    Get all movies where movie length is less than or equal to 100
+SELECT *
+FROM movies
+WHERE
+    movie_length <= 100
+ORDER BY movie_length;
+
+--5.    Can we work with dates data types
+--          When querying for dates, it is important to first take a look at how the date is stored in the table
+--          you are querying. i.e YYYY-MM-DD or DD-MM-YYYY etc.
+
+--          Get all movies where release date is greater than 2000
+SELECT *
+FROM movies
+WHERE
+    release_date > '1999-12-31'
+ORDER BY release_date;
+
+
+--6.    Can we get away without using quotes for dates? The answer is NO
+
+--7.    How about using text data types (like VARCHAR etc.)
+--          Get all movies which are greater than english language
+SELECT *
+FROM movies
+WHERE
+    movie_lang > 'English'
+ORDER BY movie_lang;
+
+--8.    Get all movies which are less than English language
+SELECT *
+FROM movies
+WHERE
+    movie_lang < 'English'
+ORDER BY movie_lang;
+
+--9.    Get all movies which are not in English language
+--  <> and != operators
+
+SELECT *
+FROM movies
+WHERE
+    movie_lang <> 'English' -- Either <> or != operators can be used
+ORDER BY movie_lang;
+
+--10.   Can we omit quotes when using numerical values? The answer is yes
+SELECT *
+FROM movies
+WHERE
+    movie_length > 100      /* '100' will also work */
+ORDER BY movie_length;
