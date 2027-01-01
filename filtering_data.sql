@@ -122,3 +122,10 @@ WHERE
 	age_certificate = '15'; -- Will result in a syntax error
 
 */
+
+--9.    Order of execution with AND, OR operators
+
+--          AND operator is processed first and the OR is processed second.
+--          SQL processes the AND operator like MULTIPLICATION and the OR operator like ADDITION, unless you include parenthesis
+--          Without parenthesis, the AND will be processed in the same way that 3*2+1 would equal 7, but 3*(2+1) would equal 9.
+--          It is always better to just use parenthesis whenever you are using multiple operators so that it is clear to anyone else who reads your code.
