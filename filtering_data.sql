@@ -148,3 +148,16 @@ WHERE
     surname = 'Allien'; -- will result in an ERROR
 
 */
+
+--11.   What is the order of execution of WHERE clause
+--          How SQL ececute WHERE in SELECT PostgreSQL evaluates the WHERE clause
+--          after the FROM clause and before the SELECT and ORDER BY clause
+--          FROM | WHERE | SELECT | ORDER BY
+
+/*                                      EXECUTION ORDER                         */
+SELECT *                        --          Third to execute
+FROM movies                     -- First to execute
+WHERE                           --      Second to execute
+    movie_lang = 'English'
+ORDER BY                        --              Fourth to execute
+    movie_lang DESC;
