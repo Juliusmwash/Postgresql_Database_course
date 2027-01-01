@@ -391,5 +391,61 @@ OFFSET 4 ROWS;
 
 For further information about FETCH refer to the file "FETCH_keyword_filtering.md"
     located inside the "Explanation_files" folder.
-    
+
 */
+
+
+
+--  Using IN and NOT IN
+--      IN and NOT IN are used to check if a value matches or not matches in a list
+--      returns true, false
+
+--      value IN (value1, value2, ...)
+--      value NOT IN (value1, value2, ...)
+
+--      The IN operator returns true if the value matches any value in the list i.e., value1, value2, ...
+--      The NOT IN operator returns true if th value does NOT match any value in the list i.e., value1, value2, ...
+
+--1.    Get all movies for english, chinese and japanese languages
+
+--  Using logical OR and comparison = operators
+SELECT *
+FROM movies
+WHERE
+	movie_lang = 'English'
+	OR movie_lang = 'Chinese'
+	OR movie_lang = 'Japanese'  /* repetition of OR operator */
+ORDER BY
+    movie_length DESC;
+
+--  Using IN operator
+SELECT *
+FROM movies
+WHERE
+	movie_lang IN ('English', 'Chinese', 'Japanese')    /* Much cleaner since it has solved the earlier OR operator repetition */
+ORDER BY
+    movie_length DESC;
+
+--2.    Get all movies where age certification is 18 and PG type
+SELECT *
+FROM movies
+WHERE
+	age_certificate IN ('18', 'PG')
+ORDER BY
+    age_certificate DESC;
+
+--3.    Get all movies where director id is not 13 and 10
+SELECT *
+FROM movies
+WHERE
+	age_certificate NOT IN (13, 10)
+ORDER BY
+    age_certificate DESC;
+
+--4.    Get all actors where actor_id is not 1, 2, 3, 4
+SELECT *
+FROM actors
+WHERE
+	actor_id NOT IN (1, 2, 3, 4)
+ORDER BY
+    actor_id;
