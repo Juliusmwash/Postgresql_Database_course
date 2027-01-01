@@ -75,15 +75,50 @@ SELECT * FROM movies WHERE movie_lang = 'English' AND director_id = 8;
 --          Get all English OR Chinese movies AND movies with age_certificate equal to 12
 
 --          Without parenthesis
-SELECT * FROM movies
+SELECT *
+FROM movies
 WHERE
     movie_lang = 'English' OR movie_lang = 'Chinese'
     AND age_certificate = '12'
 ORDER BY movie_lang;
 
 --          With parenthesis (The correct way!)
-SELECT * FROM movies
+SELECT *
+FROM movies
 WHERE
 	(movie_lang = 'English' OR movie_lang = 'Chinese')
     AND age_certificate = '12'
 ORDER BY movie_lang;
+
+--7.    Can we use WHERE before FROM? The answer is NO.
+SELECT *
+FROM movies
+WHERE -- WHERE can only be used after FROM
+	movie_lang = 'English';
+
+
+/*
+
+SELECT *
+WHERE
+	movie_lang = 'English'
+FROM movies; -- will result in a syntax error
+
+*/
+
+--8.    Can we use WHERE after ORDER BY? The answer is NO.
+SELECT *
+FROM movies
+WHERE -- WHERE can only be used before ORDER BY
+	age_certificate = '15'
+ORDER BY movie_lang;
+
+/*
+
+SELECT *
+FROM movies
+ORDER BY movie_lang
+WHERE
+	age_certificate = '15'; -- Will result in a syntax error
+
+*/
