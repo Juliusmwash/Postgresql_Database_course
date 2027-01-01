@@ -129,3 +129,22 @@ WHERE
 --          SQL processes the AND operator like MULTIPLICATION and the OR operator like ADDITION, unless you include parenthesis
 --          Without parenthesis, the AND will be processed in the same way that 3*2+1 would equal 7, but 3*(2+1) would equal 9.
 --          It is always better to just use parenthesis whenever you are using multiple operators so that it is clear to anyone else who reads your code.
+
+--10.   Can we use column aliases with WHERE? The answer is NO
+SELECT
+    first_name,
+    last_name AS surname
+FROM actors
+WHERE
+    last_name = 'Allien'; -- aliases cannot be used with WHERE clause, this is the correct way
+
+/*
+
+SELECT
+    first_name,
+    last_name AS surname
+FROM actors
+WHERE
+    surname = 'Allien'; -- will result in an ERROR
+
+*/
