@@ -490,3 +490,101 @@ WHERE
 	movie_length NOT BETWEEN 100 AND 200
 ORDER BY
 	movie_length;
+
+
+
+--  LIKE and ILIKE operators
+--      Operators to query data using 'pattern matchings'
+--      Returns true of false
+--      Both let you search for patterns in strings by using two special characters:
+--          %   Percent sign (%) matches any sequnece of zero or more characters
+--          _ underscore sign (_) matches any single character
+
+--      value LIKE pattern
+--      value ILIKE pattern
+
+--1.    Full character search
+SELECT 'hello' LIKE 'hello';
+
+--2.    Partial character search using '%'
+SELECT 'hello' LIKE 'h%';       -- true
+SELECT 'hello' LIKE '%e%';      -- true
+SELECT 'hello' LIKE 'hell%';    -- true
+SELECT 'hello' LIKE '%ll';      -- false
+
+--3.    Single character search using '_'
+SELECT 'hello' LIKE '_ello';
+
+--4.    Checking occurence of search using '_'
+SELECT 'hello' LIKE '__ll_';
+
+--5.    Using % and _ together
+SELECT 'hello' LIKE '%ll_';
+
+--6.    Get all actors names where first name starting with 'A'
+SELECT *
+FROM actors
+WHERE
+    first_name LIKE 'A%'
+ORDER BY
+    first_name;
+
+--7.    Get all actors names where last name ending with 'a'
+SELECT *
+FROM actors
+WHERE
+    last_name LIKE '%a'
+ORDER BY
+    last_name;
+
+--8.    Get all actors names where first names with 5 characters only
+SELECT *
+FROM actors
+WHERE
+    first_name LIKE '_____'
+ORDER BY
+    first_name;
+
+--9.    Get all actors names where first name contains 'l' on the second place
+SELECT *
+FROM actors
+WHERE
+    first_name LIKE '_l%'
+ORDER BY
+    first_name;
+
+--10.   Is LIKE case-sensitive? The answer is YES
+--  Get record from actors where actor name is 'Tim'
+SELECT *
+FROM actors
+WHERE
+    first_name LIKE 'Tim'
+ORDER BY
+    first_name;
+
+--  Get record from actors where actor name is 'tim'
+SELECT *
+FROM actors
+WHERE
+    first_name LIKE 'tim'
+ORDER BY
+    first_name;
+
+--11.   How about ILIKE , is this case-sensitive too? The answer is NO
+--  Get record from actors where actor name is 'Tim'
+SELECT *
+FROM actors
+WHERE
+    first_name ILIKE 'Tim'
+ORDER BY
+    first_name;
+
+--  Get record from actors where actor name is 'tim'
+SELECT *
+FROM actors
+WHERE
+    first_name ILIKE 'tim'
+ORDER BY
+    first_name;
+
+--12.   Because LIKE and ILIKE search for patterns, performance on large databases can be slow. We can improve performance using indexes and more
